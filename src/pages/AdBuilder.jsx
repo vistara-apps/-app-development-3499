@@ -52,35 +52,35 @@ export default function AdBuilder() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {adTemplates.map((template) => (
           <Card 
             key={template.id}
-            className={`cursor-pointer transition-all hover:shadow-card ${
+            className={`cursor-pointer transition-all hover:shadow-card overflow-hidden ${
               selectedTemplate?.id === template.id ? 'ring-2 ring-primary' : ''
             }`}
             onClick={() => setSelectedTemplate(template)}
           >
-            <CardHeader>
-              <div className="flex items-start justify-between">
-                <CardTitle className="text-lg">{template.title}</CardTitle>
+            <CardHeader className="pb-3">
+              <div className="flex items-start justify-between flex-wrap gap-2">
+                <CardTitle className="text-base sm:text-lg">{template.title}</CardTitle>
                 {template.recommended && (
-                  <span className="text-xs bg-accent text-accent-foreground px-2 py-1 rounded-full">
+                  <span className="text-xs bg-accent text-accent-foreground px-2 py-1 rounded-full whitespace-nowrap">
                     Recommended
                   </span>
                 )}
               </div>
-              <CardDescription>{template.description}</CardDescription>
+              <CardDescription className="text-xs sm:text-sm">{template.description}</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
-                <div className="text-sm">
+                <div className="text-xs sm:text-sm">
                   <span className="font-medium">Category:</span> {template.category}
                 </div>
-                <div className="text-sm">
+                <div className="text-xs sm:text-sm">
                   <span className="font-medium">Best for:</span> {template.targetAudience}
                 </div>
-                <div className="text-sm text-muted-foreground border-l-2 border-muted pl-3 mt-3">
+                <div className="text-xs sm:text-sm text-muted-foreground border-l-2 border-muted pl-3 mt-3">
                   "{template.copyTemplate}"
                 </div>
               </div>
@@ -113,71 +113,81 @@ export default function AdBuilder() {
       <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-4">
           <div>
-            <Label htmlFor="productName">Product Name</Label>
+            <Label htmlFor="productName" className="text-sm">Product Name</Label>
             <Input
               id="productName"
               value={productInfo.name}
               onChange={(e) => setProductInfo(prev => ({ ...prev, name: e.target.value }))}
               placeholder="e.g., Wireless Headphones Pro"
+              className="mt-1"
+              aria-required="true"
             />
           </div>
 
           <div>
-            <Label htmlFor="category">Category</Label>
+            <Label htmlFor="category" className="text-sm">Category</Label>
             <Input
               id="category"
               value={productInfo.category}
               onChange={(e) => setProductInfo(prev => ({ ...prev, category: e.target.value }))}
               placeholder="e.g., Electronics, Fashion, Home & Garden"
+              className="mt-1"
+              aria-required="true"
             />
           </div>
 
           <div>
-            <Label htmlFor="benefits">Key Benefits</Label>
+            <Label htmlFor="benefits" className="text-sm">Key Benefits</Label>
             <Input
               id="benefits"
               value={productInfo.benefits}
               onChange={(e) => setProductInfo(prev => ({ ...prev, benefits: e.target.value }))}
               placeholder="e.g., Noise-canceling, 30-hour battery"
+              className="mt-1"
             />
           </div>
 
           <div>
-            <Label htmlFor="pricePoint">Price Point</Label>
+            <Label htmlFor="pricePoint" className="text-sm">Price Point</Label>
             <Input
               id="pricePoint"
               value={productInfo.pricePoint}
               onChange={(e) => setProductInfo(prev => ({ ...prev, pricePoint: e.target.value }))}
               placeholder="e.g., Premium ($200+), Budget ($50-100)"
+              className="mt-1"
             />
           </div>
         </div>
 
         <div className="space-y-4">
           <div>
-            <Label htmlFor="targetAudience">Target Audience</Label>
+            <Label htmlFor="targetAudience" className="text-sm">Target Audience</Label>
             <Input
               id="targetAudience"
               value={targetAudience}
               onChange={(e) => setTargetAudience(e.target.value)}
               placeholder="e.g., Tech enthusiasts, 25-45 years old"
+              className="mt-1"
+              aria-required="true"
             />
           </div>
 
           <div>
-            <Label htmlFor="adGoal">Campaign Goal</Label>
+            <Label htmlFor="adGoal" className="text-sm">Campaign Goal</Label>
             <Input
               id="adGoal"
               value={adGoal}
               onChange={(e) => setAdGoal(e.target.value)}
               placeholder="e.g., Drive sales, Increase awareness"
+              className="mt-1"
+              aria-required="true"
             />
           </div>
 
           <Button 
             onClick={handleGenerateInsights}
             variant="outline" 
-            className="w-full"
+            className="w-full mt-6"
             disabled={loading || !productInfo.name || !productInfo.category}
           >
             {loading ? (
@@ -189,9 +199,9 @@ export default function AdBuilder() {
           </Button>
 
           {audienceInsights && (
-            <Alert>
-              <Lightbulb className="h-4 w-4" />
-              <AlertDescription className="whitespace-pre-line text-sm">
+            <Alert className="mt-4">
+              <Lightbulb className="h-4 w-4 flex-shrink-0" />
+              <AlertDescription className="whitespace-pre-line text-xs sm:text-sm">
                 {audienceInsights}
               </AlertDescription>
             </Alert>
@@ -217,15 +227,15 @@ export default function AdBuilder() {
   const renderGenerate = () => (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold mb-2">AI-Generated Ad Copy</h2>
-        <p className="text-muted-foreground">
+        <h2 className="text-xl sm:text-2xl font-bold mb-2">AI-Generated Ad Copy</h2>
+        <p className="text-muted-foreground text-sm sm:text-base">
           Review and customize your AI-generated ad variations
         </p>
       </div>
 
       {error && (
         <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
+          <AlertDescription className="text-xs sm:text-sm">{error}</AlertDescription>
         </Alert>
       )}
 
@@ -234,6 +244,7 @@ export default function AdBuilder() {
           onClick={handleGenerateCopy}
           disabled={loading}
           size="lg"
+          className="w-full sm:w-auto"
         >
           {loading ? (
             <>
@@ -251,16 +262,16 @@ export default function AdBuilder() {
 
       {generatedCopy.length > 0 && (
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold">Generated Variations:</h3>
+          <h3 className="text-base sm:text-lg font-semibold">Generated Variations:</h3>
           <div className="grid gap-4">
             {generatedCopy.map((copy, index) => (
-              <Card key={index} className="p-4">
-                <div className="flex items-start justify-between">
+              <Card key={index} className="p-3 sm:p-4 overflow-hidden">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="flex-1">
-                    <h4 className="font-medium mb-2">Variation {index + 1}</h4>
-                    <p className="text-sm">{copy}</p>
+                    <h4 className="font-medium mb-1 sm:mb-2 text-sm sm:text-base">Variation {index + 1}</h4>
+                    <p className="text-xs sm:text-sm">{copy}</p>
                   </div>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" className="self-start">
                     Use This
                   </Button>
                 </div>
@@ -270,11 +281,14 @@ export default function AdBuilder() {
         </div>
       )}
 
-      <div className="flex justify-between">
+      <div className="flex justify-between mt-6">
         <Button variant="outline" onClick={() => setStep('details')}>
           Back
         </Button>
-        <Button disabled={generatedCopy.length === 0}>
+        <Button 
+          disabled={generatedCopy.length === 0}
+          className={generatedCopy.length === 0 ? 'opacity-50' : ''}
+        >
           Create Campaign
         </Button>
       </div>
@@ -292,26 +306,30 @@ export default function AdBuilder() {
       </div>
 
       {/* Progress Steps */}
-      <div className="flex items-center space-x-4 mb-8">
-        <div className={`flex items-center space-x-2 ${step === 'template' ? 'text-primary' : step === 'details' || step === 'generate' ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
-          <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step === 'template' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+      <div className="flex items-center justify-between sm:justify-start mb-8 overflow-x-auto pb-2">
+        <div className={`flex items-center space-x-1 sm:space-x-2 flex-shrink-0 ${step === 'template' ? 'text-primary' : 'text-muted-foreground'}`}>
+          <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-medium ${step === 'template' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
             1
           </div>
-          <span className="text-sm font-medium">Choose Template</span>
+          <span className="text-xs sm:text-sm font-medium whitespace-nowrap">Choose Template</span>
         </div>
-        <div className="w-8 h-px bg-muted"></div>
-        <div className={`flex items-center space-x-2 ${step === 'details' ? 'text-primary' : step === 'generate' ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
-          <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step === 'details' ? 'bg-primary text-primary-foreground' : step === 'generate' ? 'bg-muted' : 'bg-muted'}`}>
+        
+        <div className="w-4 sm:w-8 h-px bg-muted flex-shrink-0 mx-1 sm:mx-2"></div>
+        
+        <div className={`flex items-center space-x-1 sm:space-x-2 flex-shrink-0 ${step === 'details' ? 'text-primary' : 'text-muted-foreground'}`}>
+          <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-medium ${step === 'details' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
             2
           </div>
-          <span className="text-sm font-medium">Product Details</span>
+          <span className="text-xs sm:text-sm font-medium whitespace-nowrap">Product Details</span>
         </div>
-        <div className="w-8 h-px bg-muted"></div>
-        <div className={`flex items-center space-x-2 ${step === 'generate' ? 'text-primary' : 'text-muted-foreground'}`}>
-          <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step === 'generate' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+        
+        <div className="w-4 sm:w-8 h-px bg-muted flex-shrink-0 mx-1 sm:mx-2"></div>
+        
+        <div className={`flex items-center space-x-1 sm:space-x-2 flex-shrink-0 ${step === 'generate' ? 'text-primary' : 'text-muted-foreground'}`}>
+          <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-medium ${step === 'generate' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
             3
           </div>
-          <span className="text-sm font-medium">Generate & Review</span>
+          <span className="text-xs sm:text-sm font-medium whitespace-nowrap">Generate & Review</span>
         </div>
       </div>
 
